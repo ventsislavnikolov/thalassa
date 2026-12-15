@@ -3,7 +3,7 @@
 Public hotel price finder for resort hotels in Greece and Bulgaria. It scrapes
 prices from the hotels' booking engines, scores beach weather with Open-Meteo,
 recommends the best stays, and tracks watchlisted stays with deal-alert emails.
-It runs on Vercel. Domain model and glossary: `CONTEXT.md`.
+It runs on Vercel. Domain model and glossary: `GLOSSARY.md`.
 
 ## Stack
 
@@ -79,7 +79,7 @@ typecheck, test and build on every push to `main`, then the release.
 
 ## Docs
 
-- `CONTEXT.md`: glossary and persistence.
+- `GLOSSARY.md`: glossary and persistence.
 - `docs/modules/`: one page per domain, with how to add a hotel, location,
   scraping strategy or weather provider, and the tracking cron and alerts.
 
