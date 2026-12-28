@@ -48,7 +48,12 @@ describe("AvlStrategy", () => {
   it("posts the booking form for the whole stay", async () => {
     respond("");
 
-    await fetchPrices({ ...searchParams, children: 1, currency: "BGN" });
+    await fetchPrices({
+      ...searchParams,
+      children: 1,
+      currency: "BGN",
+      infants: 2,
+    });
 
     const [url, body] = requireDefined(post.mock.calls[0], "the POST call");
     expect(url).toBe("https://example.reserve-online.net/avl");
@@ -59,6 +64,7 @@ describe("AvlStrategy", () => {
     expect(form.get("tod")).toBe("11/07/2026");
     expect(form.get("adults")).toBe("2");
     expect(form.get("children")).toBe("1");
+    expect(form.get("infants")).toBe("2");
     expect(form.get("cur_iso")).toBe("BGN");
   });
 
@@ -72,6 +78,7 @@ describe("AvlStrategy", () => {
       "the POST call"
     )[1] as URLSearchParams;
     expect(form.get("children")).toBe("0");
+    expect(form.get("infants")).toBe("0");
     expect(form.get("cur_iso")).toBe("EUR");
   });
 
@@ -146,6 +153,56 @@ describe("AvlStrategy", () => {
     expect(result.prices.map((p) => p.stayTotal)).toEqual([1500]);
   });
 
+  it("reads stay totals from rate rows without data-price", async () => {
+    const link = "/rate/75097?checkin=2026-07-04&nights=7";
+    respond({
+      demand: false,
+      html: `${PADDING}
+        <table>
+          <tr data-rate="75097">
+            <td class="spec">
+              <p class="title"><a href="${link}"> Double Room Golf View | Bed &amp; Breakfast </a></p>
+              <p class="loyalty">Sign in for a further 207 &euro; off</p>
+            </td>
+            <td class="price"><div class="val">2\u00A0164 &euro;</div></td>
+          </tr>
+          <tr data-rate="75561">
+            <td class="price"><div class="val">2 317,50 &euro;</div></td>
+          </tr>
+          <tr data-rate="75999">
+            <td class="price"><div class="val">On request</div></td>
+          </tr>
+          <tr data-rate="76000">
+            <td class="price"><div class="val">120 &euro;</div></td>
+          </tr>
+          <tr data-rate="">
+            <td class="price"><div class="val">3 000 &euro;</div></td>
+          </tr>
+        </table>`,
+    });
+
+    const result = await fetchPrices();
+
+    expect(result.prices).toEqual([
+      expect.objectContaining({
+        averagePerNight: 2164 / 7,
+        date: "2026-07-04",
+        roomCode: "75097",
+        roomType: "Double Room Golf View | Bed & Breakfast",
+        stayTotal: 2164,
+      }),
+      expect.objectContaining({
+        roomCode: "75561",
+        roomType: "Rate 75561",
+        stayTotal: 2317.5,
+      }),
+    ]);
+    expect(result.roomOptions).toEqual([
+      { code: "75097", name: "Double Room Golf View | Bed & Breakfast" },
+      { code: "75561", name: "Rate 75561" },
+    ]);
+  });
+
   it("falls back to prices printed in the page", async () => {
     respond(`${PADDING}
       <div class="val">1 234,56 €</div>
@@ -182,6 +239,20 @@ describe("AvlStrategy", () => {
     expect(requireDefined(result.prices[0], "the first price").stayTotal).toBe(
       1000
     );
+  });
+
+  it("never reads the stay's own years as a price", async () => {
+    respond(`${PADDING}
+      <a href="/rate/1?checkin=2026-12-28&nights=7">Fully booked</a>
+      <p>28/12/2026 to 04/01/2027</p>`);
+
+    const result = await fetchPrices({
+      ...searchParams,
+      checkin: "2026-12-28",
+      checkout: "2027-01-04",
+    });
+
+    expect(result.prices).toEqual([]);
   });
 
   it("returns no prices when the page has no plausible amount", async () => {

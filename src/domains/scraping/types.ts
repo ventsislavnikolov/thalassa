@@ -8,6 +8,8 @@ export interface SearchParams {
   adults: number;
   checkin: string; // YYYY-MM-DD
   checkout: string; // YYYY-MM-DD
+  /** One age per child, for engines priced by age (HVD). */
+  childAges?: number[];
   children?: number;
   currency?: string; // Default: EUR
   infants?: number;

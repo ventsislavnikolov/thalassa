@@ -62,7 +62,7 @@ function buildAvlFormData(params: SearchParams): URLSearchParams {
     rooms: "1",
     adults: params.adults.toString(),
     children: (params.children || 0).toString(),
-    infants: "0",
+    infants: (params.infants || 0).toString(),
     voucher: "",
   });
 }
@@ -111,6 +111,40 @@ function parseDataPriceAttributes(
       roomBody.find("tr.room td.name").first().text().trim() ||
       `Room ${index + 1}`;
 
+    const result = createPriceResult(priceValue, params, hotel);
+    result.roomCode = roomCode;
+    result.roomType = roomName;
+    prices.push(result);
+
+    roomOptions.push({ code: roomCode, name: roomName });
+  });
+
+  return { prices, roomOptions };
+}
+
+/**
+ * Rate-list layout: one `tr[data-rate]` per room and rate plan, the stay total
+ * printed in its price cell, often in whole euros ("2 164 €").
+ */
+function parseRateRows(
+  actualHtml: string,
+  params: SearchParams,
+  hotel: HotelConfig
+): { prices: PriceResult[]; roomOptions: RoomType[] } {
+  const $actual = loadHtml(actualHtml);
+  const prices: PriceResult[] = [];
+  const roomOptions: RoomType[] = [];
+
+  $actual("tr[data-rate]").each((_, elem) => {
+    const $row = $actual(elem);
+    const roomCode = $row.attr("data-rate");
+    const priceValue = parsePrice($row.find("td.price .val").first().text());
+    if (!roomCode || priceValue === null || !isReasonablePrice(priceValue)) {
+      return;
+    }
+
+    const roomName =
+      $row.find(".title").first().text().trim() || `Rate ${roomCode}`;
     const result = createPriceResult(priceValue, params, hotel);
     result.roomCode = roomCode;
     result.roomType = roomName;
@@ -175,6 +209,13 @@ function collectPatternPrices(
   }
 }
 
+/** The stay's own years appear in every page's dates and links, never as a price. */
+function stayYears(params: SearchParams): number[] {
+  return [params.checkin, params.checkout].map((date) =>
+    Number.parseInt(date.slice(0, 4), 10)
+  );
+}
+
 /** Nested fallback: look for prices in different HTML structures. */
 function collectFallbackPrices(
   actualHtml: string,
@@ -182,13 +223,14 @@ function collectFallbackPrices(
   params: SearchParams,
   hotel: HotelConfig
 ): void {
+  const years = stayYears(params);
   for (const pattern of FALLBACK_PATTERNS) {
     for (const match of actualHtml.match(pattern) ?? []) {
       if (found.prices.length >= MAX_FALLBACK_PRICES) {
         break;
       }
       const priceValue = parsePrice(match);
-      if (priceValue !== null) {
+      if (priceValue !== null && !years.includes(priceValue)) {
         addReasonablePrice(found, priceValue, params, hotel);
       }
     }
@@ -233,6 +275,16 @@ function parseAvlHtml(
   if (dataPriceResult.prices.length > 0) {
     return {
       ...dataPriceResult,
+      hotelId: hotel.id,
+      hotelName: hotel.name,
+    };
+  }
+
+  // Then: rate rows with a printed stay total
+  const rateRowResult = parseRateRows(actualHtml, params, hotel);
+  if (rateRowResult.prices.length > 0) {
+    return {
+      ...rateRowResult,
       hotelId: hotel.id,
       hotelName: hotel.name,
     };

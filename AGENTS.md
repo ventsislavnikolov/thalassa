@@ -19,12 +19,15 @@ It runs on Vercel. Domain model and glossary: `CONTEXT.md`.
 - `src/app/`: pages (`(marketing)`, `hotels`, `search`, `watchlist`) and API
   routes (`api/scrape`, `api/hotels`, `api/weather`, `api/watchlist`,
   `api/cron/*`).
-- `src/domains/`: hotels, locations, scraping, weather, analysis, tracking.
+- `src/domains/`: hotels, locations, scraping, weather, analysis, tracking,
+  report.
   Config and pure logic, tests in each `__tests__/`; pages, API routes and
   components keep theirs in a `__tests__/` beside them too.
 - `src/components/`: UI grouped by concern; `ui/` holds the shadcn primitives.
 - `public/images/`: hotel and location images.
 - `scripts/install-git-hooks.mjs`: installs lefthook on `pnpm install`.
+- `scripts/price-report.ts`: `pnpm report`, a price comparison PDF for given
+  dates.
 
 ## Commands
 
@@ -37,6 +40,10 @@ Use pnpm. Node comes from `.nvmrc`.
   branches or functions. `pnpm test:watch` watches, without coverage.
 - `pnpm build`: production build.
 - `pnpm ci:local`: lint, typecheck, test and build, fail-fast, as CI runs them.
+- `pnpm report --checkin <YYYY-MM-DD> [--nights 7] [--adults 2]
+  [--child-ages 2,6]`: compare prices across hotels and dates into `reports/`
+  as a PDF (`docs/modules/report.md`). Use it when asked which hotels or dates
+  are cheap or expensive; pass children by age, not by count.
 
 Git hooks (lefthook): pre-commit runs Biome on staged files (check only),
 commit-msg runs commitlint, pre-push runs `pnpm ci:local`. CI runs lint,
@@ -45,8 +52,8 @@ typecheck, test and build on every push to `main`, then the release.
 ## Rules
 
 - Biome via ultracite is the only linter and formatter; do not add ESLint.
-- `/api/scrape` and `/api/cron/scrape` hit the live booking sites. Do not run
-  real scrapes in loops; unit tests stay network-free.
+- `/api/scrape`, `/api/cron/scrape` and `pnpm report` hit the live booking
+  sites. Do not run real scrapes in loops; unit tests stay network-free.
 - Coverage stays at 90% or more on all four metrics (`vitest.config.ts`). It
   measures every file under `src/`, except the shadcn primitives in
   `components/ui/`, route layouts and type-only files. Component tests start
@@ -81,7 +88,8 @@ typecheck, test and build on every push to `main`, then the release.
 
 - `CONTEXT.md`: glossary and persistence.
 - `docs/modules/`: one page per domain, with how to add a hotel, location,
-  scraping strategy or weather provider, and the tracking cron and alerts.
+  scraping strategy or weather provider, the tracking cron and alerts, and the
+  price report.
 
 ## Agent commands
 

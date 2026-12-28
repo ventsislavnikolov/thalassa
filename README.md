@@ -162,6 +162,7 @@ pnpm typecheck    # Run TypeScript checks
 pnpm test         # Run unit tests once with coverage (fails below 90%)
 pnpm test:watch   # Run unit tests in watch mode
 pnpm ci:local     # Lint, typecheck, test and build, as CI runs them
+pnpm report       # Price comparison PDF for given dates (docs/modules/report.md)
 ```
 
 ### Package Management
