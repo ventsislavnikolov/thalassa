@@ -3,9 +3,9 @@
 Web app for finding the best hotel prices across resort hotels in Greece
 (Halkidiki, Kavala, the islands) and Bulgaria (Obzor). Scrapes prices from the
 hotels' booking engines (reserve-online.net, hvdhotels.com), scores weather via
-Open-Meteo, and combines both into stay recommendations. Six self-contained
+Open-Meteo, and combines both into stay recommendations. Seven self-contained
 domains live under `src/domains/`: hotels, locations, scraping, weather,
-analysis, tracking.
+analysis, tracking, report.
 
 ## Glossary
 
@@ -30,6 +30,11 @@ analysis, tracking.
 - **Deal alert** — **edge-triggered** email (Resend): fires only when a price
   *crosses* a threshold, not on every scrape while it stays below
   (`tracking/alerts.ts` — `evaluateDealAlert`).
+
+- **Price report** — a PDF from `pnpm report` comparing every hotel for given
+  check-in dates. Its **price band** shades the cheapest third of all prices in
+  the report green and the dearest third red (`report/comparison.ts` —
+  `priceBand`); it is relative to that report, not to a hotel's own history.
 
 ## Persistence
 
