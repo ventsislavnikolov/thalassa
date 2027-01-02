@@ -1,13 +1,13 @@
 import { getHotel } from "@/domains/hotels/registry";
 import { getLocation } from "@/domains/locations/registry";
 import type { PriceResult } from "@/domains/scraping/types";
-import {
-  buildComparison,
-  type Comparison,
-  type ComparisonInput,
-  type DateScrape,
-  type StayRequest,
+import type {
+  Comparison,
+  ComparisonInput,
+  DateScrape,
+  StayRequest,
 } from "../comparison";
+import { buildComparison } from "../comparison";
 
 export const JULY = "2027-07-10";
 export const SEPTEMBER = "2027-09-04";

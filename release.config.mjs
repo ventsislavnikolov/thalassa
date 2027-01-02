@@ -3,9 +3,7 @@
 // change cuts a major version, `feat` a minor one, `fix` and `perf` a patch,
 // and the other types cut nothing. v1.0.0 was tagged by hand as the baseline,
 // so the history before it stays out of the changelog.
-// The notes keep the generator's default preset: conventionalcommits 10 needs
-// conventional-changelog-writer 9, release-notes-generator 14 loads 8, and
-// generating the notes then throws.
+// The notes keep the generator's default preset.
 
 export default {
   branches: ["main"],

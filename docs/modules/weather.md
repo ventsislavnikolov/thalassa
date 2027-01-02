@@ -16,12 +16,12 @@
 
 `calculateBeachScore()` adds four parts, clamped to 0-100:
 
-| Part | Points | Best band |
-| --- | --- | --- |
-| Temperature | 0-40 | 22-30 °C |
-| Precipitation | 0-30 | 0 mm |
-| Wind | 0-20 | up to 10 km/h |
-| UV | 0-10 | index 3-8 |
+| Part          | Points | Best band     |
+| ------------- | ------ | ------------- |
+| Temperature   | 0-40   | 22-30 °C      |
+| Precipitation | 0-30   | 0 mm          |
+| Wind          | 0-20   | up to 10 km/h |
+| UV            | 0-10   | index 3-8     |
 
 Change the bands in `scoring.ts` together with
 `__tests__/scoring.test.ts`, which pins every boundary.

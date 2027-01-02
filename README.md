@@ -51,6 +51,7 @@ A modern web application for finding the best hotel prices at resort hotels in G
    ```
 
 4. **Open your browser**:
+
    ```
    http://localhost:3000
    ```

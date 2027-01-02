@@ -9,28 +9,24 @@ import type {
   SearchParams,
 } from "../types";
 
-const fetchPrices = vi.hoisted(() =>
-  vi.fn<(params: FetchPricesParams) => Promise<ScrapeResponse>>()
-);
+const { fetchPrices, mockStrategy } = vi.hoisted(() => {
+  const fetchMock =
+    vi.fn<(params: FetchPricesParams) => Promise<ScrapeResponse>>();
+  return {
+    fetchPrices: fetchMock,
+    mockStrategy: (type: string) =>
+      class {
+        fetchPrices = fetchMock;
+        type = type;
+      },
+  };
+});
 
-vi.mock("../strategies/avl", () => ({
-  AvlStrategy: class {
-    fetchPrices = fetchPrices;
-    type = "avl";
-  },
-}));
+vi.mock("../strategies/avl", () => ({ AvlStrategy: mockStrategy("avl") }));
 vi.mock("../strategies/calendar", () => ({
-  CalendarStrategy: class {
-    fetchPrices = fetchPrices;
-    type = "calendar";
-  },
+  CalendarStrategy: mockStrategy("calendar"),
 }));
-vi.mock("../strategies/hvd", () => ({
-  HvdStrategy: class {
-    fetchPrices = fetchPrices;
-    type = "hvd";
-  },
-}));
+vi.mock("../strategies/hvd", () => ({ HvdStrategy: mockStrategy("hvd") }));
 
 const searchParams: SearchParams = {
   adults: 2,

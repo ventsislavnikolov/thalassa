@@ -12,20 +12,18 @@ import { z } from "zod/v4";
 import { getAllHotels, getHotel } from "@/domains/hotels/registry";
 import type { HotelConfig } from "@/domains/hotels/types";
 import { getLocation } from "@/domains/locations/registry";
+import type { DateScrape, StayRequest } from "@/domains/report/comparison";
 import {
   buildComparison,
   checkoutFor,
-  type DateScrape,
   filterByRegion,
-  type StayRequest,
 } from "@/domains/report/comparison";
 import { renderReportHtml } from "@/domains/report/html";
-import { type Occupancy, occupancyFor } from "@/domains/report/occupancy";
+import type { Occupancy } from "@/domains/report/occupancy";
+import { occupancyFor } from "@/domains/report/occupancy";
 import { scrapeHotels } from "@/domains/scraping/engine";
-import {
-  type ChildPolicy,
-  parseChildPolicy,
-} from "@/domains/scraping/parsers/child-policy";
+import type { ChildPolicy } from "@/domains/scraping/parsers/child-policy";
+import { parseChildPolicy } from "@/domains/scraping/parsers/child-policy";
 
 const CHROME_PATHS = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",

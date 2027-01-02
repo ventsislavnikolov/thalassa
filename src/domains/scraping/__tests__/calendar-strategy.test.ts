@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HotelConfig } from "@/domains/hotels/types";
 import { requireDefined } from "@/lib/assert";
 import { CalendarStrategy } from "../strategies/calendar";
-import { ScrapingError, type SearchParams } from "../types";
+import type { SearchParams } from "../types";
+import { ScrapingError } from "../types";
 
 vi.mock("axios", () => ({ default: { post: vi.fn() } }));
 

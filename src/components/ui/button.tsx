@@ -1,5 +1,6 @@
 import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import type * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ const buttonVariants = cva(
       size: "default",
       variant: "default",
     },
-    // biome-ignore assist/source/useSortedKeys: cva emits classes in variant-key order, and cn() resolves Tailwind conflicts last-wins
+    // Keep this key order: cva emits classes in variant-key order, and cn() resolves Tailwind conflicts last-wins
     variants: {
       variant: {
         default:

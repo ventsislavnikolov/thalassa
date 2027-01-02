@@ -1,5 +1,6 @@
 import { addDays, format } from "date-fns";
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { buildBookingUrl } from "@/domains/hotels/booking-url";
 import { getAllHotels, getHotel } from "@/domains/hotels/registry";
 import { scrapeHotels } from "@/domains/scraping/engine";
@@ -9,18 +10,16 @@ import {
   evaluateDealAlert,
   resolveAlertMode,
 } from "@/domains/tracking/alerts";
+import type { ScrapeBatch } from "@/domains/tracking/batching";
 import {
   groupEntriesForScraping,
   matchResultsToEntries,
   runWithConcurrency,
-  type ScrapeBatch,
   selectHotelsForRun,
 } from "@/domains/tracking/batching";
 import { shouldRecordSnapshot } from "@/domains/tracking/delta";
-import {
-  buildRichAlertEmail,
-  type DigestItem,
-} from "@/domains/tracking/digest";
+import type { DigestItem } from "@/domains/tracking/digest";
+import { buildRichAlertEmail } from "@/domains/tracking/digest";
 import { sendEmail } from "@/domains/tracking/notify";
 import {
   addWatchlistEntry,

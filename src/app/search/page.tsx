@@ -19,10 +19,8 @@ import { HotelComparison } from "@/components/results/hotel-comparison";
 import { MonthlySummary } from "@/components/results/monthly-summary";
 import { PriceStats } from "@/components/results/price-stats";
 import { PriceTable } from "@/components/results/price-table";
-import {
-  SearchForm,
-  type SearchFormParams,
-} from "@/components/search/search-form";
+import type { SearchFormParams } from "@/components/search/search-form";
+import { SearchForm } from "@/components/search/search-form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";

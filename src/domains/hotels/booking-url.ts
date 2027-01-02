@@ -33,7 +33,7 @@ export function buildHvdSearchUrl(
       ),
     },
   ]);
-  // biome-ignore assist/source/useSortedKeys: query order matches the HVD engine's own search URLs (also the scrape URL)
+  // Keep this key order: query order matches the HVD engine's own search URLs (also the scrape URL)
   const query = new URLSearchParams({
     lng: "en-GB",
     currency: "EUR",

@@ -3,7 +3,8 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getHotel } from "@/domains/hotels/registry";
-import { SearchForm, type SearchFormParams } from "../search-form";
+import type { SearchFormParams } from "../search-form";
+import { SearchForm } from "../search-form";
 
 const hotels = [
   getHotel("bluecarpet"),

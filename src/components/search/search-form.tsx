@@ -2,13 +2,8 @@
 
 import { format } from "date-fns";
 import { Calendar, Hotel, Search, Settings2, Users } from "lucide-react";
-import {
-  type ChangeEvent,
-  type FormEvent,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import type { ChangeEvent, FormEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
