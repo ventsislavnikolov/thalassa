@@ -5,7 +5,8 @@
     "ultracite/biome/react",
     "ultracite/biome/next"
   ],
+  // CHANGELOG.md is written by semantic-release, in its own format.
   "files": {
-    "includes": ["!public"]
+    "includes": ["!public", "!CHANGELOG.md"]
   }
 }
