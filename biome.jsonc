@@ -6,6 +6,7 @@
     "ultracite/biome/next"
   ],
   "files": {
-    "includes": ["!public"]
+    // semantic-release writes CHANGELOG.md, in a style Biome's formatter refuses.
+    "includes": ["!public", "!CHANGELOG.md"]
   }
 }
