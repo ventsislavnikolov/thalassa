@@ -3,10 +3,10 @@
 ## Prerequisites
 
 1. **Install Node.js** (v18 or higher)
-
    - Download from: https://nodejs.org/
 
 2. **Install pnpm** (recommended package manager)
+
    ```bash
    npm install -g pnpm
    ```

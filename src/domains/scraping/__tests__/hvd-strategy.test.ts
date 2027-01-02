@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import type { HotelConfig } from "@/domains/hotels/types";
 import { requireDefined } from "@/lib/assert";
 import { HvdStrategy, parseHvdHtml } from "../strategies/hvd";
-import { ScrapingError, type SearchParams } from "../types";
+import type { SearchParams } from "../types";
+import { ScrapingError } from "../types";
 
 vi.mock("axios", () => ({ default: { get: vi.fn() } }));
 

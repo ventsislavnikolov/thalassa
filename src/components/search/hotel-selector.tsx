@@ -1,7 +1,8 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { type MouseEvent, useCallback } from "react";
+import type { MouseEvent } from "react";
+import { useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import type { HotelConfig } from "@/domains/hotels/types";
 

@@ -24,7 +24,7 @@ function delay(ms: number): Promise<void> {
 function buildFormData(params: SearchParams): URLSearchParams {
   const checkinDate = parse(params.checkin, "yyyy-MM-dd", new Date());
 
-  // biome-ignore assist/source/useSortedKeys: field order mirrors the reserve-online.net calendar form this POST replays
+  // Keep this key order: field order mirrors the reserve-online.net calendar form this POST replays
   return new URLSearchParams({
     voucher: "",
     room: params.room || "",

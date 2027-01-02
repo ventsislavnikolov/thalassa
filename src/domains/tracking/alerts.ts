@@ -37,7 +37,7 @@ export function evaluateDealAlert(input: DealAlertInput): DealAlertResult {
     (previous === null || previous > targetPrice);
   if (hitTarget) {
     reasons.push(
-      `Price ${current.toLocaleString()} is at or below your target ${targetPrice?.toLocaleString()}`
+      `Price ${current.toLocaleString()} is at or below your target ${targetPrice.toLocaleString()}`
     );
   }
 
@@ -48,7 +48,7 @@ export function evaluateDealAlert(input: DealAlertInput): DealAlertResult {
 
   const hitPctDrop =
     alertPctDrop !== null && dropPct !== null && dropPct >= alertPctDrop;
-  if (hitPctDrop && dropPct !== null) {
+  if (hitPctDrop) {
     reasons.push(
       `Price dropped ${dropPct.toFixed(1)}% (from ${previous?.toLocaleString()} to ${current.toLocaleString()}), at or beyond your ${alertPctDrop}% threshold`
     );
@@ -103,7 +103,7 @@ export function evaluateAutoAlert(input: AutoAlertInput): AutoAlertResult {
       : null;
 
   const hitPctDrop = dropPct !== null && dropPct >= AUTO_DROP_PCT;
-  if (hitPctDrop && dropPct !== null) {
+  if (hitPctDrop) {
     reasons.push(
       `Price dropped ${dropPct.toFixed(1)}% (from ${previous?.toLocaleString()} to ${current.toLocaleString()})`
     );
@@ -115,7 +115,7 @@ export function evaluateAutoAlert(input: AutoAlertInput): AutoAlertResult {
     current < historicalMin;
   if (hitNewLow) {
     reasons.push(
-      `New lowest price: ${current.toLocaleString()} (previous low ${historicalMin?.toLocaleString()})`
+      `New lowest price: ${current.toLocaleString()} (previous low ${historicalMin.toLocaleString()})`
     );
   }
 

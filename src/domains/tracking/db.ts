@@ -1,4 +1,5 @@
-import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
+import type { NeonQueryFunction } from "@neondatabase/serverless";
+import { neon } from "@neondatabase/serverless";
 
 let client: NeonQueryFunction<false, false> | null = null;
 

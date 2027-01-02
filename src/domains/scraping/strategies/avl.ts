@@ -47,7 +47,7 @@ function buildAvlFormData(params: SearchParams): URLSearchParams {
   const checkinDate = parse(params.checkin, "yyyy-MM-dd", new Date());
   const checkoutDate = addDays(checkinDate, params.nights);
 
-  // biome-ignore assist/source/useSortedKeys: field order mirrors the reserve-online.net booking form this POST replays
+  // Keep this key order: field order mirrors the reserve-online.net booking form this POST replays
   return new URLSearchParams({
     htl_code: "",
     src: "261",

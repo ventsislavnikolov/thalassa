@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildDigest, buildRichAlertEmail, type DigestItem } from "../digest";
+import type { DigestItem } from "../digest";
+import { buildDigest, buildRichAlertEmail } from "../digest";
 import type { WatchlistEntry } from "../types";
 
 function entry(overrides: Partial<WatchlistEntry>): WatchlistEntry {

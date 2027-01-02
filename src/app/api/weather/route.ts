@@ -1,4 +1,5 @@
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { getLocation } from "@/domains/locations/registry";
 import { OpenMeteoProvider } from "@/domains/weather/providers/open-meteo";
 

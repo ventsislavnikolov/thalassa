@@ -16,7 +16,7 @@ analysis, tracking, report.
   reservations.hvdhotels.com, one stay per request). Each hotel config declares
   its strategy.
 - **Beach score** — 0–100 weather suitability for a beach day, derived from
-  temperature, precipitation, wind, and UV. Sea temperature is *estimated* from
+  temperature, precipitation, wind, and UV. Sea temperature is _estimated_ from
   monthly climate averages (`weather/climate-data.ts`), not measured.
 - **Combined score** — the value recommendation: 60% weather / 40% price
   (`analysis/combined-scorer.ts`). Changing this weighting changes what the app
@@ -28,7 +28,7 @@ analysis, tracking, report.
   last one (`tracking/delta.ts` — `shouldRecordSnapshot`), so history is sparse
   by design; absence of a snapshot means "unchanged", not "not checked".
 - **Deal alert** — **edge-triggered** email (Resend): fires only when a price
-  *crosses* a threshold, not on every scrape while it stays below
+  _crosses_ a threshold, not on every scrape while it stays below
   (`tracking/alerts.ts` — `evaluateDealAlert`).
 
 - **Price report** — a PDF from `pnpm report` comparing every hotel for given

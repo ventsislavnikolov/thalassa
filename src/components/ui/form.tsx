@@ -2,12 +2,11 @@
 
 import type { Root as LabelRootPrimitive } from "@radix-ui/react-label";
 import { Slot } from "@radix-ui/react-slot";
-import { type ComponentProps, createContext, useContext, useId } from "react";
+import type { ComponentProps } from "react";
+import { createContext, useContext, useId } from "react";
+import type { ControllerProps, FieldPath, FieldValues } from "react-hook-form";
 import {
   Controller,
-  type ControllerProps,
-  type FieldPath,
-  type FieldValues,
   FormProvider,
   useFormContext,
   useFormState,

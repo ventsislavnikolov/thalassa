@@ -1,8 +1,10 @@
 import { addDays, format } from "date-fns";
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { buildBookingUrl } from "@/domains/hotels/booking-url";
 import { getHotel } from "@/domains/hotels/registry";
-import { buildDigest, type DigestItem } from "@/domains/tracking/digest";
+import type { DigestItem } from "@/domains/tracking/digest";
+import { buildDigest } from "@/domains/tracking/digest";
 import { sendEmail } from "@/domains/tracking/notify";
 import {
   getAllWatchlist,

@@ -5,15 +5,15 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "lucide-react";
-import { type ComponentProps, useEffect, useRef } from "react";
-import {
-  type DayButton,
-  DayPicker,
-  type Chevron as DayPickerChevron,
-  type Root as DayPickerRoot,
-  type WeekNumber as DayPickerWeekNumber,
-  getDefaultClassNames,
+import type { ComponentProps } from "react";
+import { useEffect, useRef } from "react";
+import type {
+  DayButton,
+  Chevron as DayPickerChevron,
+  Root as DayPickerRoot,
+  WeekNumber as DayPickerWeekNumber,
 } from "react-day-picker";
+import { DayPicker, getDefaultClassNames } from "react-day-picker";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

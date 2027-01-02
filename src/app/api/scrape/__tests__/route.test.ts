@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { ScrapeAllResult } from "@/domains/scraping/engine";
 import {
-  type ScrapeAllResult,
   scrapeHotels,
   scrapeHotelsMultiMonth,
 } from "@/domains/scraping/engine";
