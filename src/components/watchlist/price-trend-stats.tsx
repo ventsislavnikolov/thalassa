@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 import type { PriceTrend } from "@/domains/tracking/types";
+import { formatNumber } from "@/lib/format";
 
 interface PriceTrendStatsProps {
   trend: PriceTrend;
@@ -9,7 +10,7 @@ function money(value: number | null, currency: string): string {
   if (value === null) {
     return "—";
   }
-  return `${currency} ${value.toLocaleString()}`;
+  return `${currency} ${formatNumber(value)}`;
 }
 
 function Stat({

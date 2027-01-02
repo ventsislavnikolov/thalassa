@@ -1,3 +1,4 @@
+import { formatNumber } from "@/lib/format";
 import type { WatchlistEntry } from "./types";
 
 export interface DealAlertInput {
@@ -37,7 +38,7 @@ export function evaluateDealAlert(input: DealAlertInput): DealAlertResult {
     (previous === null || previous > targetPrice);
   if (hitTarget) {
     reasons.push(
-      `Price ${current.toLocaleString()} is at or below your target ${targetPrice.toLocaleString()}`
+      `Price ${formatNumber(current)} is at or below your target ${formatNumber(targetPrice)}`
     );
   }
 
@@ -47,10 +48,13 @@ export function evaluateDealAlert(input: DealAlertInput): DealAlertResult {
       : null;
 
   const hitPctDrop =
-    alertPctDrop !== null && dropPct !== null && dropPct >= alertPctDrop;
+    alertPctDrop !== null &&
+    previous !== null &&
+    dropPct !== null &&
+    dropPct >= alertPctDrop;
   if (hitPctDrop) {
     reasons.push(
-      `Price dropped ${dropPct.toFixed(1)}% (from ${previous?.toLocaleString()} to ${current.toLocaleString()}), at or beyond your ${alertPctDrop}% threshold`
+      `Price dropped ${dropPct.toFixed(1)}% (from ${formatNumber(previous)} to ${formatNumber(current)}), at or beyond your ${alertPctDrop}% threshold`
     );
   }
 
@@ -102,10 +106,11 @@ export function evaluateAutoAlert(input: AutoAlertInput): AutoAlertResult {
       ? ((previous - current) / previous) * 100
       : null;
 
-  const hitPctDrop = dropPct !== null && dropPct >= AUTO_DROP_PCT;
+  const hitPctDrop =
+    previous !== null && dropPct !== null && dropPct >= AUTO_DROP_PCT;
   if (hitPctDrop) {
     reasons.push(
-      `Price dropped ${dropPct.toFixed(1)}% (from ${previous?.toLocaleString()} to ${current.toLocaleString()})`
+      `Price dropped ${dropPct.toFixed(1)}% (from ${formatNumber(previous)} to ${formatNumber(current)})`
     );
   }
 
@@ -115,7 +120,7 @@ export function evaluateAutoAlert(input: AutoAlertInput): AutoAlertResult {
     current < historicalMin;
   if (hitNewLow) {
     reasons.push(
-      `New lowest price: ${current.toLocaleString()} (previous low ${historicalMin.toLocaleString()})`
+      `New lowest price: ${formatNumber(current)} (previous low ${formatNumber(historicalMin)})`
     );
   }
 

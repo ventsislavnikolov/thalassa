@@ -1,5 +1,6 @@
 import type { PriceSnapshot } from "@/domains/tracking/types";
 import { requireDefined } from "@/lib/assert";
+import { formatNumber } from "@/lib/format";
 
 interface PriceHistoryChartProps {
   snapshots: PriceSnapshot[];
@@ -57,8 +58,8 @@ export function PriceHistoryChart({ snapshots }: PriceHistoryChartProps) {
   if (second === undefined) {
     return (
       <p className="py-6 text-center text-sm text-[#738C8A]">
-        One data point so far: {only.currency} {only.price.toLocaleString()}.
-        The chart appears once the price changes.
+        One data point so far: {only.currency} {formatNumber(only.price)}. The
+        chart appears once the price changes.
       </p>
     );
   }
@@ -112,7 +113,7 @@ export function PriceHistoryChart({ snapshots }: PriceHistoryChartProps) {
         >
           <title>
             {new Date(p.scrapedAt).toLocaleDateString()}:{" "}
-            {p.price.toLocaleString()}
+            {formatNumber(p.price)}
           </title>
         </circle>
       ))}
@@ -124,7 +125,7 @@ export function PriceHistoryChart({ snapshots }: PriceHistoryChartProps) {
         r="3.5"
         vectorEffect="non-scaling-stroke"
       >
-        <title>Lowest: {lowest.price.toLocaleString()}</title>
+        <title>Lowest: {formatNumber(lowest.price)}</title>
       </circle>
       <circle
         cx={latest.x}
@@ -133,7 +134,7 @@ export function PriceHistoryChart({ snapshots }: PriceHistoryChartProps) {
         r="3.5"
         vectorEffect="non-scaling-stroke"
       >
-        <title>Latest: {latest.price.toLocaleString()}</title>
+        <title>Latest: {formatNumber(latest.price)}</title>
       </circle>
     </svg>
   );
