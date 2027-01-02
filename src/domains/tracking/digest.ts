@@ -1,3 +1,4 @@
+import { formatNumber } from "@/lib/format";
 import type { WatchlistEntry } from "./types";
 
 export interface DigestItem {
@@ -26,7 +27,7 @@ function escapeHtml(value: string): string {
 }
 
 function money(amount: number | null): string {
-  return amount === null ? "–" : `EUR ${amount.toLocaleString()}`;
+  return amount === null ? "–" : `EUR ${formatNumber(amount)}`;
 }
 
 function dropPct(item: DigestItem): number | null {

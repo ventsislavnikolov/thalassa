@@ -3,3 +3,7 @@ allowBuilds:
   lefthook: false
   esbuild: true
   sharp: true
+
+# Install a release as soon as it is published. pnpm otherwise refuses anything
+# less than a day old, which blocks `pnpm install` right after an update.
+minimumReleaseAge: 0
